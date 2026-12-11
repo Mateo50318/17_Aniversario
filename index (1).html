@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>17.º Festival de Danzas 2026 — Marianela Roda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       SISTEMA DE DESIGN TOKENS Y ATMÓSFERAS DUALES
+       ========================================================================== */
+    :root {
+      /* Atmósfera 1: Gala Nocturna (Predeterminada) */
+      --bg-primary: #0B0810;
+      --bg-elevated: rgba(22, 16, 31, 0.72);
+      --bg-card: rgba(26, 19, 36, 0.58);
+      --bg-card-hover: rgba(38, 27, 53, 0.78);
+      --bg-glass: rgba(11, 8, 16, 0.84);
+      --text-primary: #F7F3EB;
+      --text-secondary: #CFC5D8;
+      --text-muted: #988CA6;
+      --accent-gold: #D4AF6A;
+      --accent-gold-soft: rgba(212, 175, 106, 0.24);
+      --accent-amethyst: #8B46C6;
+      --accent-amethyst-deep: #4A1575;
+      --accent-burgundy: #7D1935;
+      --border-hairline: rgba(212, 175, 106, 0.22);
+      --border-subtle: rgba(247, 243, 235, 0.09);
+      --spotlight-color: rgba(168, 99, 232, 0.16);
+      --stage-glow-1: rgba(98, 29, 156, 0.28);
+      --stage-glow-2: rgba(125, 25, 53, 0.24);
+      --shadow-editorial: 0 24px 60px -15px rgba(0, 0, 0, 0.75);
+      --pill-active-bg: #D4AF6A;
+      --pill-active-text: #0B0810;
+    }
+
+    [data-theme="daylight"] {
+      /* Atmósfera 2: Programa de Mano (Marfil Editorial) */
+      --bg-primary: #FAF6F0;
+      --bg-elevated: rgba(255, 252, 247, 0.88);
+      --bg-card: rgba(255, 253, 249, 0.76);
+      --bg-card-hover: rgba(255, 255, 255, 0.96);
+      --bg-glass: rgba(250, 246, 240, 0.88);
+      --text-primary: #23122B;
+      --text-secondary: #4C3856;
+      --text-muted: #7C6887;
+      --accent-gold: #A97F36;
+      --accent-gold-soft: rgba(169, 127, 54, 0.22);
+      --accent-amethyst: #5E1B8E;
+      --accent-amethyst-deep: #3D0E61;
+      --accent-burgundy: #73162C;
+      --border-hairline: rgba(169, 127, 54, 0.34);
+      --border-subtle: rgba(35, 18, 43, 0.10);
+      --spotlight-color: rgba(169, 127, 54, 0.11);
+      --stage-glow-1: rgba(122, 46, 179, 0.08);
+      --stage-glow-2: rgba(115, 22, 44, 0.07);
+      --shadow-editorial: 0 20px 50px -15px rgba(45, 22, 58, 0.10);
+      --pill-active-bg: #5E1B8E;
+      --pill-active-text: #FAF6F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-crest {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    .font-sans-clean {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* ==========================================================================
+       TELÓN TEATRAL DE APERTURA Y LUCES DE ESCENARIO
+       ========================================================================== */
+    .curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .curtain-panel {
+      width: 50%;
+      height: 100%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.38) 0px,
+          rgba(42, 10, 62, 0.15) 18px,
+          rgba(0, 0, 0, 0.45) 36px
+        ),
+        linear-gradient(165deg, #270A38 0%, #4A1127 55%, #160720 100%);
+      transition: transform 1.65s cubic-bezier(0.76, 0, 0.24, 1);
+      will-change: transform;
+      position: relative;
+    }
+
+    .curtain-panel::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, #D4AF6A, transparent);
+      opacity: 0.75;
+    }
+
+    .curtain-left::after { right: 0; }
+    .curtain-right::after { left: 0; }
+
+    .curtain-opened .curtain-left {
+      transform: translateX(-102%);
+    }
+
+    .curtain-opened .curtain-right {
+      transform: translateX(102%);
+    }
+
+    .curtain-crest {
+      position: fixed;
+      inset: 0;
+      z-index: 101;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: opacity 0.85s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .curtain-opened .curtain-crest {
+      opacity: 0;
+      transform: scale(1.06);
+    }
+
+    /* Luces cenitales ambientales */
+    .stage-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .spotlight-beam-1 {
+      position: absolute;
+      top: -18%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 115vw;
+      height: 72vh;
+      background: radial-gradient(ellipse at 50% 12%, var(--stage-glow-1) 0%, transparent 68%);
+      animation: breatheLight 11s ease-in-out infinite alternate;
+    }
+
+    .spotlight-beam-2 {
+      position: absolute;
+      bottom: -20%;
+      right: -10%;
+      width: 75vw;
+      height: 65vh;
+      background: radial-gradient(circle at center, var(--stage-glow-2) 0%, transparent 70%);
+      animation: breatheLight 14s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes breatheLight {
+      0% { opacity: 0.72; transform: translateX(-50%) scale(0.97); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1.04); }
+    }
+
+    /* Partículas sutiles de polvo escénico en canvas */
+    #stageParticles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.65;
+    }
+
+    /* ==========================================================================
+       TARJETAS ESCÉNICAS CON SPOTLIGHT INTERACTIVO
+       ========================================================================== */
+    .dance-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.4s ease,
+        background-color 0.4s ease,
+        box-shadow 0.45s ease;
+      overflow: hidden;
+    }
+
+    .dance-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--spotlight-color),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .dance-card:hover::before {
+      opacity: 1;
+    }
+
+    .dance-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold-soft);
+      background: var(--bg-card-hover);
+      box-shadow: var(--shadow-editorial);
+    }
+
+    .dance-card.is-live {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 1px var(--accent-gold-soft), var(--shadow-editorial);
+    }
+
+    /* Acordeón fluido de ficha poética */
+    .card-details-wrapper {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dance-card.is-expanded .card-details-wrapper {
+      grid-template-rows: 1fr;
+    }
+
+    .card-details-inner {
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       ANIMACIONES DE REVELACIÓN AL HACER SCROLL
+       ========================================================================== */
+    .reveal-stage {
+      opacity: 0;
+      transform: translateY(22px);
+      transition:
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-stage.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       NAVEGACIÓN Y BARRA DE PROGRESO DE LECTURA
+       ========================================================================== */
+    .sticky-nav {
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Filete ornamental dorado */
+    .gold-hairline {
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--accent-gold) 50%,
+        transparent 100%
+      );
+      opacity: 0.55;
+    }
+
+    /* Pulso discreto para el indicador En Escena */
+    @keyframes stagePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.82); }
+    }
+
+    .live-beacon {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: var(--accent-gold);
+      animation: stagePulse 2.2s ease-in-out infinite;
+    }
+
+    /* Animación sutil del emblema vectorial */
+    @keyframes floatEmblem {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .emblem-float {
+      animation: floatEmblem 6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body data-theme="nocturnal" class="antialiased selection:bg-purple-900 selection:text-amber-100">
+
+  <!-- TELÓN TEATRAL DE BIENVENIDA -->
+  <div id="curtainOverlay" class="curtain-overlay" aria-hidden="true">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+  </div>
+  <div id="curtainCrest" class="curtain-crest" aria-hidden="true">
+    <p class="font-sans-clean text-[10px] tracking-[0.42em] uppercase text-[#D4AF6A] mb-3">
+      Marianela Roda
+    </p>
+    <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF6A] to-transparent mb-3"></div>
+    <p class="font-editorial italic text-2xl sm:text-3xl text-[#F7F3EB] tracking-wide">
+      17.º Festival de Danzas
+    </p>
+  </div>
+
+  <!-- LUCES CENITALES Y PARTÍCULAS ESCÉNICAS -->
+  <div class="stage-ambient" aria-hidden="true">
+    <div class="spotlight-beam-1"></div>
+    <div class="spotlight-beam-2"></div>
+  </div>
+  <canvas id="stageParticles" aria-hidden="true"></canvas>
+
+  <!-- BARRA SUPERIOR DE CONTROL: ATMÓSFERA Y MODO EN ESCENA -->
+  <div class="relative z-30 border-b" style="border-color: var(--border-subtle); background: var(--bg-glass); backdrop-filter: blur(14px);">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Identificador sutil -->
+      <div class="flex items-center gap-2.5">
+        <span class="inline-block w-1.5 h-1.5 rotate-45" style="background-color: var(--accent-gold);"></span>
+        <span class="font-sans-clean text-[10px] sm:text-[11px] tracking-[0.26em] uppercase" style="color: var(--text-muted);">
+          Programa Oficial · Edición 2026
+        </span>
+      </div>
+
+      <!-- Selector de Atmósfera Visual (Gala Nocturna vs Programa de Mano) -->
+      <div class="flex items-center gap-2">
+        <div class="inline-flex rounded-full p-1 border" style="border-color: var(--border-hairline); background: var(--bg-card);" role="group" aria-label="Selector de atmósfera visual">
+          <button
+            id="btnThemeNocturnal"
+            type="button"
+            class="px-3.5 py-1 rounded-full text-[11px] tracking-[0.14em] uppercase font-medium transition-all duration-300 cursor-pointer"
+            style="background-color: var(--pill-active-bg); color: var(--pill-active-text);"
+          >
+            Gala Nocturna
+          </button>
+          <button
+            id="btnThemeDaylight"
+            type="button"
+            class="px-3.5 py-1 rounded-full text-[11px] tracking-[0.14em] uppercase font-medium transition-all duration-300 cursor-pointer"
+            style="color: var(--text-secondary);"
+          >
+            Programa de Mano
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENCABEZADO / PORTADA TEATRAL -->
+  <header class="relative z-10 pt-10 pb-12 sm:pt-16 sm:pb-16 px-4 sm:px-8">
+    <div class="max-w-4xl mx-auto text-center">
+
+      <!-- Emblema Vectorial Fiel al Logotipo de la Escuela -->
+      <div class="mb-7 flex justify-center">
+        <div id="secretLogoTrigger" class="emblem-float relative inline-flex flex-col items-center select-none cursor-default">
+          <svg
+            width="230"
+            height="148"
+            viewBox="0 0 260 168"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="Emblema Marianela Roda Estudio de Danza y Fitness"
+            class="drop-shadow-[0_14px_28px_rgba(88,28,135,0.34)]"
+          >
+            <defs>
+              <!-- Facetas amatista cristalinas -->
+              <linearGradient id="amethystFacet1" x1="25" y1="12" x2="95" y2="145" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D8B4FE" />
+                <stop offset="45%" stop-color="#9333EA" />
+                <stop offset="100%" stop-color="#4C1D95" />
+              </linearGradient>
+              <linearGradient id="amethystFacet2" x1="40" y1="20" x2="115" y2="95" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F3E8FF" />
+                <stop offset="50%" stop-color="#7E22CE" />
+                <stop offset="100%" stop-color="#3B0764" />
+              </linearGradient>
+              <!-- Gradiente metálico dorado y amatista para el emblema -->
+              <linearGradient id="goldNumGrad" x1="92" y1="75" x2="232" y2="145" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F5DFB0" />
+                <stop offset="42%" stop-color="#C59B4E" />
+                <stop offset="75%" stop-color="#E8C984" />
+                <stop offset="100%" stop-color="#8C6523" />
+              </linearGradient>
+              <linearGradient id="amethystNumGrad" x1="90" y1="78" x2="165" y2="148" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C084FC" />
+                <stop offset="50%" stop-color="#6B21A8" />
+                <stop offset="100%" stop-color="#3B0764" />
+              </linearGradient>
+              <linearGradient id="ribbonSwoosh" x1="35" y1="122" x2="245" y2="112" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#A855F7" stop-opacity="0" />
+                <stop offset="30%" stop-color="#D8B4FE" stop-opacity="0.78" />
+                <stop offset="72%" stop-color="#E8C984" stop-opacity="0.82" />
+                <stop offset="100%" stop-color="#A855F7" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Estela luminosa envolvente -->
+            <path
+              d="M36 124C74 148 158 148 238 114"
+              stroke="url(#ribbonSwoosh)"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M52 132C98 152 174 144 228 122"
+              stroke="url(#ribbonSwoosh)"
+              stroke-width="0.9"
+              stroke-linecap="round"
+              opacity="0.7"
+            />
+
+            <!-- Silueta estilizada facetada de bailarina -->
+            <g>
+              <!-- Cabeza -->
+              <ellipse cx="64" cy="23" rx="7.5" ry="10.5" transform="rotate(18 64 23)" fill="url(#amethystFacet1)" />
+              <polygon points="64,13 70,21 63,32 58,22" fill="url(#amethystFacet2)" opacity="0.72" />
+
+              <!-- Brazo izquierdo elevado y torso dinámico -->
+              <path
+                d="M34 31C32 45 33 58 43 62C50 64 56 54 61 45C69 43 85 38 106 31C89 33 74 35 61 36C54 44 48 51 43 49C39 47 36 39 34 31Z"
+                fill="url(#amethystFacet1)"
+              />
+              <!-- Facetas geométricas internas sobre brazos -->
+              <polygon points="43,49 61,36 56,52 43,62" fill="url(#amethystFacet2)" opacity="0.75" />
+              <polygon points="61,36 106,31 76,41 61,45" fill="#E9D5FF" opacity="0.48" />
+
+              <!-- Pierna extendida y línea descendente hasta punta -->
+              <path
+                d="M57 52C68 51 94 52 122 57C98 60 74 63 60 66C55 88 59 118 76 152C56 124 46 95 49 67C51 59 54 54 57 52Z"
+                fill="url(#amethystFacet1)"
+              />
+              <!-- Facetas cristalinas en piernas -->
+              <polygon points="57,52 92,54 60,66 49,67" fill="url(#amethystFacet2)" opacity="0.78" />
+              <polygon points="60,66 57,102 49,67" fill="#F3E8FF" opacity="0.4" />
+              <polygon points="57,102 76,152 53,115" fill="url(#amethystFacet2)" opacity="0.82" />
+            </g>
+
+            <!-- Nombre caligráfico de la escuela -->
+            <text
+              x="92"
+              y="72"
+              fill="currentColor"
+              class="font-editorial italic font-semibold"
+              font-size="24"
+              letter-spacing="0.4"
+            >
+              Marianela Roda
+            </text>
+            <text
+              x="93"
+              y="85"
+              fill="var(--text-muted)"
+              class="font-sans-clean font-medium"
+              font-size="7.2"
+              letter-spacing="2.3"
+            >
+              ESTUDIO DE DANZA Y FITNESS
+            </text>
+
+            <!-- Número 17 del logotipo oficial -->
+            <g>
+              <text
+                x="93"
+                y="138"
+                fill="url(#amethystNumGrad)"
+                stroke="url(#goldNumGrad)"
+                stroke-width="1.35"
+                class="font-crest font-bold"
+                font-size="54"
+                letter-spacing="-1"
+              >
+                17
+              </text>
+              <text
+                x="164"
+                y="133"
+                fill="url(#goldNumGrad)"
+                class="font-crest font-semibold"
+                font-size="18.5"
+                letter-spacing="2.2"
+              >
+                AÑOS
+              </text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Antetítulo Institucional -->
+      <p class="font-sans-clean text-[11px] sm:text-xs tracking-[0.34em] uppercase mb-3" style="color: var(--accent-gold);">
+        Marianela Roda · Estudio de Danza y Fitness
+      </p>
+
+      <!-- Título Principal del Evento -->
+      <h1 class="font-editorial font-semibold text-4xl sm:text-6xl md:text-[4.25rem] leading-[1.06] tracking-tight mb-4">
+        17.º Festival de Danzas
+      </h1>
+
+      <!-- Año y Subtítulo -->
+      <div class="flex items-center justify-center gap-4 mb-6">
+        <span class="w-12 sm:w-20 h-[1px]" style="background: linear-gradient(90deg, transparent, var(--accent-gold));"></span>
+        <span class="font-crest text-lg sm:text-xl tracking-[0.32em]" style="color: var(--accent-gold);">
+          2026
+        </span>
+        <span class="w-12 sm:w-20 h-[1px]" style="background: linear-gradient(270deg, transparent, var(--accent-gold));"></span>
+      </div>
+
+      <p class="font-editorial italic text-lg sm:text-xl max-w-xl mx-auto leading-relaxed" style="color: var(--text-secondary);">
+        Programa oficial de la función · Un recorrido escénico a través de cuatro tiempos de luz, raíz y movimiento.
+      </p>
+
+      <!-- Línea Divisoria Editorial -->
+      <div class="gold-hairline max-w-2xl mx-auto mt-9"></div>
+    </div>
+  </header>
+
+  <!-- PANEL DE SEGUIMIENTO EN ESCENA (SOLO LECTURA PARA EL PÚBLICO) -->
+  <section aria-label="Estado de sala en vivo" class="relative z-20 px-4 sm:px-8 mb-6">
+    <div class="max-w-5xl mx-auto rounded-2xl border px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+         style="background: var(--bg-elevated); border-color: var(--border-hairline); backdrop-filter: blur(16px);">
+      <div class="flex items-center gap-3 min-w-0">
+        <span id="liveBeacon" class="live-beacon shrink-0" aria-hidden="true"></span>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="liveStatusLabel" class="font-sans-clean text-[10px] tracking-[0.24em] uppercase font-semibold" style="color: var(--accent-gold);">
+              En espera de inicio
+            </span>
+            <span id="liveActBadge" class="font-sans-clean text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 rounded-full border"
+                  style="border-color: var(--border-subtle); color: var(--text-muted);">
+              Apertura
+            </span>
+          </div>
+          <p id="liveDanceTitle" class="font-editorial text-lg sm:text-xl font-semibold truncate mt-0.5">
+            Entre Luces — Neoclásico
+          </p>
+        </div>
+      </div>
+
+      <!-- Indicadores informativos y control personal de auto-scroll -->
+      <div class="flex items-center gap-3 shrink-0 self-end sm:self-center">
+        <span id="liveTimer" class="font-sans-clean text-xs tracking-[0.18em] font-medium px-2.5 py-1 rounded-full border"
+              style="border-color: var(--border-subtle); color: var(--text-secondary);">
+          00:00
+        </span>
+        <span id="liveCounter" class="font-sans-clean text-[11px] tracking-widest" style="color: var(--text-muted);">
+          01 / 28
+        </span>
+        <button
+          id="btnToggleAutoScroll"
+          type="button"
+          aria-pressed="true"
+          class="px-3.5 py-1.5 rounded-full border text-[10px] tracking-[0.16em] uppercase font-medium transition-all cursor-pointer"
+          style="border-color: var(--accent-gold); color: var(--accent-gold);"
+        >
+          Seguir: Activo
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAVEGACIÓN STICKY POR ACTOS Y BUSCADOR -->
+  <nav aria-label="Navegación del programa" class="sticky top-0 z-30 sticky-nav">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <!-- Pestañas de actos -->
+      <div id="actTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        <button type="button" data-filter="all" class="act-tab active shrink-0 px-3.5 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase font-medium transition-all cursor-pointer">
+          Programa Completo
+        </button>
+        <button type="button" data-filter="apertura" class="act-tab shrink-0 px-3.5 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase font-medium transition-all cursor-pointer">
+          Apertura
+        </button>
+        <button type="button" data-filter="parte1" class="act-tab shrink-0 px-3.5 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase font-medium transition-all cursor-pointer">
+          1.ª Parte
+        </button>
+        <button type="button" data-filter="parte2" class="act-tab shrink-0 px-3.5 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase font-medium transition-all cursor-pointer">
+          2.ª Parte
+        </button>
+        <button type="button" data-filter="parte3" class="act-tab shrink-0 px-3.5 py-1.5 rounded-full text-[11px] tracking-[0.16em] uppercase font-medium transition-all cursor-pointer">
+          3.ª Parte
+        </button>
+      </div>
+
+      <!-- Buscador minimalista -->
+      <div class="relative w-full md:w-64">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Buscar danza o cuadro..."
+          aria-label="Buscar danza o cuadro"
+          class="w-full rounded-full pl-9 pr-4 py-1.5 text-xs border outline-none transition-colors"
+          style="background: var(--bg-card); border-color: var(--border-subtle); color: var(--text-primary);"
+        />
+        <svg class="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20L16.65 16.65" stroke-linecap="round"></path>
+        </svg>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL: PROGRAMA OFICIAL DEL EVENTO -->
+  <main id="programContainer" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 pt-10 pb-20 space-y-16">
+    <!-- Las secciones y tarjetas se renderizan dinámicamente desde JavaScript -->
+  </main>
+
+  <!-- ESTADO VACÍO PARA BÚSQUEDAS SIN RESULTADOS -->
+  <div id="emptyState" class="hidden relative z-10 max-w-md mx-auto px-6 py-16 text-center">
+    <p class="font-editorial italic text-2xl mb-2">Sin coincidencias en el programa</p>
+    <p class="text-xs leading-relaxed mb-5" style="color: var(--text-muted);">
+      No encontramos una obra con ese término. Puedes restablecer la búsqueda para explorar las 28 coreografías de la función.
+    </p>
+    <button
+      id="btnResetSearch"
+      type="button"
+      class="px-5 py-2 rounded-full text-[11px] tracking-[0.18em] uppercase font-medium cursor-pointer"
+      style="background-color: var(--pill-active-bg); color: var(--pill-active-text);"
+    >
+      Ver programa completo
+    </button>
+  </div>
+
+  <!-- PIE DE PROGRAMA EDITORIAL -->
+  <footer class="relative z-10 border-t pt-14 pb-24 px-4 sm:px-8 text-center" style="border-color: var(--border-hairline);">
+    <div class="max-w-2xl mx-auto">
+      <div class="gold-hairline max-w-xs mx-auto mb-8"></div>
+      <p class="font-crest text-sm sm:text-base tracking-[0.34em] uppercase mb-3" style="color: var(--accent-gold);">
+        Gracias por acompañarnos
+      </p>
+      <p class="font-editorial italic text-xl sm:text-2xl mb-6" style="color: var(--text-secondary);">
+        Marianela Roda · Estudio de Danza y Fitness
+      </p>
+      <p class="font-sans-clean text-[11px] tracking-[0.22em] uppercase" style="color: var(--text-muted);">
+        17.º Festival de Danzas · 2026
+      </p>
+
+      <!-- Firma editorial ultra discreta -->
+      <div class="mt-10 pt-5 border-t max-w-[220px] mx-auto" style="border-color: var(--border-subtle);">
+        <p
+          class="font-sans-clean text-[10px] tracking-[0.26em] uppercase opacity-40 hover:opacity-75 transition-opacity duration-500 select-none"
+          style="color: var(--text-muted);"
+        >
+          Web creada por Mateo Vallejos
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL SECRETO DE AUTENTICACIÓN DE CABINA -->
+  <div id="cabinaAuthModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4"
+       style="background: rgba(8, 5, 13, 0.84); backdrop-filter: blur(12px);">
+    <div class="w-full max-w-sm rounded-3xl border p-6 sm:p-8 text-center"
+         style="background: var(--bg-elevated); border-color: var(--accent-gold); box-shadow: var(--shadow-editorial);">
+      <p class="font-sans-clean text-[10px] tracking-[0.32em] uppercase mb-2" style="color: var(--accent-gold);">
+        Acceso Restringido
+      </p>
+      <h2 class="font-editorial italic text-2xl sm:text-3xl font-semibold mb-2">
+        Consola de Cabina
+      </h2>
+      <p class="text-xs leading-relaxed mb-5" style="color: var(--text-secondary);">
+        Ingresa la clave técnica para sincronizar el avance de la función en tiempo real.
+      </p>
+      <form id="cabinaAuthForm" class="space-y-3">
+        <input
+          id="cabinaPassInput"
+          type="password"
+          autocomplete="off"
+          placeholder="Clave de cabina"
+          class="w-full rounded-full px-4 py-2.5 text-center text-xs tracking-[0.22em] uppercase border outline-none"
+          style="background: var(--bg-card); border-color: var(--border-hairline); color: var(--text-primary);"
+        />
+        <p id="cabinaAuthError" class="hidden text-[11px]" style="color: #E07A8C;">
+          Clave incorrecta. Verifica e intenta nuevamente.
+        </p>
+        <div class="flex items-center justify-center gap-2 pt-2">
+          <button
+            id="btnCloseCabinaModal"
+            type="button"
+            class="px-4 py-2 rounded-full border text-[11px] tracking-[0.16em] uppercase cursor-pointer"
+            style="border-color: var(--border-subtle); color: var(--text-secondary);"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2 rounded-full text-[11px] tracking-[0.16em] uppercase font-semibold cursor-pointer"
+            style="background-color: var(--pill-active-bg); color: var(--pill-active-text);"
+          >
+            Ingresar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONSOLA FLOTANTE DE CABINA (VISIBLE SOLO TRAS AUTENTICACIÓN) -->
+  <aside id="cabinaDock" aria-label="Consola de control de cabina" class="hidden fixed bottom-0 inset-x-0 z-40 border-t px-3 sm:px-6 py-3"
+         style="background: rgba(11, 8, 16, 0.94); border-color: var(--accent-gold); backdrop-filter: blur(18px);">
+    <div class="max-w-5xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="live-beacon"></span>
+          <span class="font-sans-clean text-[10px] tracking-[0.24em] uppercase font-semibold text-[#D4AF6A]">
+            Cabina en Vivo
+          </span>
+        </div>
+        <button
+          id="btnLogoutCabina"
+          type="button"
+          class="lg:hidden px-2.5 py-1 rounded-full border text-[10px] tracking-[0.14em] uppercase text-[#988CA6]"
+          style="border-color: rgba(247,243,235,0.14);"
+        >
+          Cerrar cabina
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button
+          id="btnCabinaStart"
+          type="button"
+          class="px-3 py-1.5 rounded-full text-[10px] tracking-[0.15em] uppercase font-semibold cursor-pointer"
+          style="background-color: #D4AF6A; color: #0B0810;"
+        >
+          Iniciar Función
+        </button>
+        <button
+          id="btnCabinaPrev"
+          type="button"
+          class="px-3 py-1.5 rounded-full border text-[10px] tracking-[0.15em] uppercase text-[#F7F3EB] cursor-pointer"
+          style="border-color: rgba(212,175,106,0.35);"
+        >
+          Anterior
+        </button>
+        <button
+          id="btnCabinaNext"
+          type="button"
+          class="px-3.5 py-1.5 rounded-full text-[10px] tracking-[0.15em] uppercase font-semibold cursor-pointer"
+          style="background-color: #6B21A8; color: #FAF6F0;"
+        >
+          Siguiente Cuadro
+        </button>
+        <button
+          id="btnCabinaInterval"
+          type="button"
+          class="px-3 py-1.5 rounded-full border text-[10px] tracking-[0.15em] uppercase text-[#D4AF6A] cursor-pointer"
+          style="border-color: rgba(212,175,106,0.35);"
+        >
+          Intervalo
+        </button>
+        <button
+          id="btnCabinaFinish"
+          type="button"
+          class="px-3 py-1.5 rounded-full border text-[10px] tracking-[0.15em] uppercase text-[#CFC5D8] cursor-pointer"
+          style="border-color: rgba(247,243,235,0.16);"
+        >
+          Finalizar
+        </button>
+        <button
+          id="btnCabinaReset"
+          type="button"
+          class="px-3 py-1.5 rounded-full border text-[10px] tracking-[0.15em] uppercase text-[#988CA6] cursor-pointer"
+          style="border-color: rgba(247,243,235,0.12);"
+        >
+          Reiniciar
+        </button>
+        <button
+          id="btnLogoutCabinaDesktop"
+          type="button"
+          class="hidden lg:inline-block ml-1 px-2.5 py-1.5 rounded-full border text-[10px] tracking-[0.14em] uppercase text-[#988CA6] cursor-pointer"
+          style="border-color: rgba(247,243,235,0.12);"
+        >
+          Salir
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- LÓGICA DE DATOS, SINCRONIZACIÓN FIREBASE REALTIME DB Y CONTROL PROTEGIDO -->
+  <script>
+    const DB_URL = "https://marianela-roda-17-aniversario-default-rtdb.firebaseio.com/festival_state/live_cue.json";
+
+    (function () {
+      'use strict';
+
+      const CABINA_SECRET_KEY = 'MARIANELA2026';
+
+      // =========================================================================
+      // DATOS OFICIALES DEL PROGRAMA (28 COREOGRAFÍAS)
+      // =========================================================================
+      const PROGRAM_SECTIONS = [
+        {
+          id: 'apertura',
+          badge: 'Apertura',
+          title: 'Entre Luces',
+          subtitle: 'Neoclásico',
+          accentType: 'amethyst',
+          description: 'Prólogo escénico donde la línea académica dialoga con la sensibilidad contemporánea bajo un juego de claroscuros.',
+          dances: [
+            {
+              globalIndex: 1,
+              number: '01',
+              title: 'Entre Luces',
+              style: 'Neoclásico',
+              note: 'Cuadro inaugural de la función. El escenario despierta entre haces de luz tenue, trazando el pulso inicial del festival.'
+            }
+          ]
+        },
+        {
+          id: 'parte1',
+          badge: '1.ª Parte',
+          title: 'El Jardín Encantado',
+          subtitle: 'Fantasía Escénica',
+          accentType: 'amethyst',
+          description: 'Un universo natural lleno de criaturas aladas, destellos de bosque y contrastes entre la luz y la penumbra.',
+          dances: [
+            {
+              globalIndex: 2,
+              number: '01',
+              title: 'Hadas',
+              style: '1.ª Parte · El Jardín Encantado',
+              note: 'Liviandad y desplazamiento aéreo en el despertar del jardín.'
+            },
+            {
+              globalIndex: 3,
+              number: '02',
+              title: 'Mariposas',
+              style: '1.ª Parte · El Jardín Encantado',
+              note: 'Color, metamorfosis y cadencia delicada en cada cruce escénico.'
+            },
+            {
+              globalIndex: 4,
+              number: '03',
+              title: 'Abejitas',
+              style: '1.ª Parte · El Jardín Encantado',
+              note: 'Ritmo ágil, gracia grupal y alegría en movimiento.'
+            },
+            {
+              globalIndex: 5,
+              number: '04',
+              title: 'Vespera, la Dama de las Sombras',
+              style: '1.ª Parte · El Jardín Encantado',
+              note: 'El misterio del crepúsculo toma forma en una presencia magnética y envolvente.'
+            },
+            {
+              globalIndex: 6,
+              number: '05',
+              title: 'Guardianes del Jardín',
+              style: '1.ª Parte · El Jardín Encantado',
+              note: 'Fuerza, custodia y equilibrio en defensa de la armonía natural.'
+            },
+            {
+              globalIndex: 7,
+              number: '06',
+              title: 'Flores',
+              style: '1.ª Parte · El Jardín Encantado',
+              note: 'Florecimiento final que reúne los matices y aromas de toda la primera parte.'
+            }
+          ]
+        },
+        {
+          id: 'parte2',
+          badge: '2.ª Parte',
+          title: 'El Abanico Mágico',
+          subtitle: 'Danzas Españolas y Flamenco',
+          accentType: 'burgundy',
+          description: 'Compás, braceo, castañuelas y duende flamenco en un recorrido por la tradición regional y el temperamento español.',
+          dances: [
+            {
+              globalIndex: 8,
+              number: '01',
+              title: 'Jota de Dolores',
+              style: '2.ª Parte · El Abanico Mágico',
+              note: 'Aire tradicional con marcado carácter y elegancia en el porte.'
+            },
+            {
+              globalIndex: 9,
+              number: '02',
+              title: 'Muñeira',
+              style: '2.ª Parte · El Abanico Mágico',
+              note: 'Vitalidad celta y saltos alegres al compás de la tradición gallega.'
+            },
+            {
+              globalIndex: 10,
+              number: '03',
+              title: 'Jota Aragonesa',
+              style: '2.ª Parte · El Abanico Mágico',
+              note: 'Brio, precisión rítmica y exaltación festiva.'
+            },
+            {
+              globalIndex: 11,
+              number: '04',
+              title: 'Muchas Flores',
+              style: '2.ª Parte · El Abanico Mágico',
+              note: 'Colorido escénico y frescura coreográfica.'
+            },
+            {
+              globalIndex: 12,
+              number: '05',
+              title: 'ALEGRÍAS – La Puerta del Príncipe',
+              style: '2.ª Parte · El Abanico Mágico',
+              note: 'Luminosidad gaditana, desplantes con sello propio y compás festero.'
+            },
+            {
+              globalIndex: 13,
+              number: '06',
+              title: 'Chicas Guerreras',
+              style: '2.ª Parte · El Abanico Mágico',
+              note: 'Temple, determinación y fuerza colectiva sobre las tablas.'
+            },
+            {
+              globalIndex: 14,
+              number: '07',
+              title: 'Lírili',
+              style: '2.ª Parte · El Abanico Mágico',
+              note: 'Gracia popular y expresividad en cada acento musical.'
+            },
+            {
+              globalIndex: 15,
+              number: '08',
+              title: 'El Olé',
+              style: '2.ª Parte · El Abanico Mágico',
+              note: 'Donosura clásica de la escuela bolera y el aire andaluz.'
+            },
+            {
+              globalIndex: 16,
+              number: '09',
+              title: 'Tanguillo de Cádiz',
+              style: '2.ª Parte · El Abanico Mágico',
+              note: 'Picardía, ritmo vivo y sabor marinero.'
+            },
+            {
+              globalIndex: 17,
+              number: '10',
+              title: 'El Vito Cordobés',
+              style: '2.ª Parte · El Abanico Mágico',
+              note: 'Elegancia torera, quiebros sutiles y altivez en cada giro.'
+            },
+            {
+              globalIndex: 18,
+              number: '11',
+              title: 'El Flamenco + España Cañí',
+              style: '2.ª Parte · El Abanico Mágico',
+              note: 'Broche de oro pasional para la segunda parte con toda la fuerza del pasodoble y el flamenco.'
+            }
+          ]
+        },
+        {
+          id: 'parte3',
+          badge: '3.ª Parte',
+          title: 'Danza Jazz',
+          subtitle: 'Ritmo, Energía y Escena Contemporánea',
+          accentType: 'amethyst',
+          description: 'Un cierre vibrante que transita desde la sensibilidad melódica hasta el pulso del rock, el disco y los ritmos latinos.',
+          dances: [
+            {
+              globalIndex: 19,
+              number: '01',
+              title: 'Luciérnagas',
+              style: '3.ª Parte · Danza Jazz',
+              note: 'Destellos de movimiento y fluidez en el inicio del tercer acto.'
+            },
+            {
+              globalIndex: 20,
+              number: '02',
+              title: 'Academia Yanquihuen (invitados)',
+              style: '3.ª Parte · Danza Jazz · Participación Especial',
+              note: 'Presentación especial de la Academia Yanquihuen compartiendo escenario en esta edición.'
+            },
+            {
+              globalIndex: 21,
+              number: '03',
+              title: 'Dos oruguitas',
+              style: '3.ª Parte · Danza Jazz',
+              note: 'Interpretación emotiva sobre la transformación, el vínculo y el crecimiento.'
+            },
+            {
+              globalIndex: 22,
+              number: '04',
+              title: 'Riptide',
+              style: '3.ª Parte · Danza Jazz',
+              note: 'Dinámica fresca, cortes limpios y musicalidad envolvente.'
+            },
+            {
+              globalIndex: 23,
+              number: '05',
+              title: 'Disco',
+              style: '3.ª Parte · Danza Jazz',
+              note: 'Brillo retro, groove contagioso y espíritu de pista.'
+            },
+            {
+              globalIndex: 24,
+              number: '06',
+              title: 'Rock',
+              style: '3.ª Parte · Danza Jazz',
+              note: 'Actitud, potencia y descarga rítmica en escena.'
+            },
+            {
+              globalIndex: 25,
+              number: '07',
+              title: 'Wepa',
+              style: '3.ª Parte · Danza Jazz',
+              note: 'Explosión de energía latina y precisión coreográfica.'
+            },
+            {
+              globalIndex: 26,
+              number: '08',
+              title: 'Bailar',
+              style: '3.ª Parte · Danza Jazz',
+              note: 'Celebración pura del cuerpo en movimiento y la alegría compartida.'
+            },
+            {
+              globalIndex: 27,
+              number: '09',
+              title: 'Mambo',
+              style: '3.ª Parte · Danza Jazz',
+              note: 'Sincopado clásico, elegancia rítmica y juego escénico.'
+            },
+            {
+              globalIndex: 28,
+              number: '10',
+              title: 'Pégate',
+              style: '3.ª Parte · Danza Jazz',
+              note: 'Gran cierre festivo del 17.º Festival de Danzas 2026.'
+            }
+          ]
+        }
+      ];
+
+      // Lista plana de las 28 danzas para el seguimiento en vivo
+      const ALL_DANCES = PROGRAM_SECTIONS.flatMap((section) =>
+        section.dances.map((dance) => ({
+          ...dance,
+          sectionId: section.id,
+          sectionBadge: section.badge,
+          sectionTitle: section.title
+        }))
+      );
+
+      // Estado de la aplicación (sincronizado con Firebase en tiempo real)
+      const state = {
+        theme: 'nocturnal',
+        activeFilter: 'all',
+        searchQuery: '',
+        liveIndex: 0,           // Índice 0..27 (Cuadro 01 a 28)
+        showStatus: 'waiting',  // 'waiting' | 'live' | 'interval' | 'finished'
+        cueStartedAt: null,     // Timestamp en ms del cuadro actual
+        autoScroll: true,
+        isCabinaAuth: false,
+        expandedSet: new Set([1])
+      };
+
+      // Referencias DOM
+      const programContainer = document.getElementById('programContainer');
+      const emptyState = document.getElementById('emptyState');
+      const searchInput = document.getElementById('searchInput');
+      const btnResetSearch = document.getElementById('btnResetSearch');
+      const btnThemeNocturnal = document.getElementById('btnThemeNocturnal');
+      const btnThemeDaylight = document.getElementById('btnThemeDaylight');
+      const liveBeacon = document.getElementById('liveBeacon');
+      const liveStatusLabel = document.getElementById('liveStatusLabel');
+      const liveActBadge = document.getElementById('liveActBadge');
+      const liveDanceTitle = document.getElementById('liveDanceTitle');
+      const liveTimer = document.getElementById('liveTimer');
+      const liveCounter = document.getElementById('liveCounter');
+      const btnToggleAutoScroll = document.getElementById('btnToggleAutoScroll');
+
+      // Referencias DOM de Cabina
+      const secretLogoTrigger = document.getElementById('secretLogoTrigger');
+      const cabinaAuthModal = document.getElementById('cabinaAuthModal');
+      const cabinaAuthForm = document.getElementById('cabinaAuthForm');
+      const cabinaPassInput = document.getElementById('cabinaPassInput');
+      const cabinaAuthError = document.getElementById('cabinaAuthError');
+      const btnCloseCabinaModal = document.getElementById('btnCloseCabinaModal');
+      const cabinaDock = document.getElementById('cabinaDock');
+
+      // =========================================================================
+      // 0. INICIALIZACIÓN DE FIREBASE REALTIME DATABASE Y SINCRONIZACIÓN EN VIVO
+      // =========================================================================
+      function applyRemoteCueData(data) {
+        if (!data || typeof data !== 'object') return;
+        const prevIndex = state.liveIndex;
+        const prevStatus = state.showStatus;
+
+        if (typeof data.liveIndex === 'number') {
+          state.liveIndex = Math.max(0, Math.min(ALL_DANCES.length - 1, data.liveIndex));
+        }
+        if (typeof data.showStatus === 'string') {
+          state.showStatus = data.showStatus;
+        }
+        state.cueStartedAt = typeof data.cueStartedAt === 'number' ? data.cueStartedAt : null;
+
+        const currentDance = ALL_DANCES[state.liveIndex];
+        if (currentDance && state.showStatus === 'live') {
+          state.expandedSet.add(currentDance.globalIndex);
+        }
+
+        updateLiveBanner();
+        renderProgram();
+
+        if (
+          state.autoScroll &&
+          state.showStatus === 'live' &&
+          (prevIndex !== state.liveIndex || prevStatus !== 'live')
+        ) {
+          scrollToActiveDance();
+        }
+      }
+
+      function initFirebaseSync() {
+        // Lectura inicial rápida
+        fetch(DB_URL)
+          .then((res) => res.json())
+          .then((data) => {
+            if (data) applyRemoteCueData(data);
+          })
+          .catch((err) => console.error('Error leyendo estado inicial:', err));
+
+        // Escucha en vivo mediante Server-Sent Events (SSE) nativo de Realtime Database
+        try {
+          const eventSource = new EventSource(DB_URL);
+
+          eventSource.addEventListener('put', (e) => {
+            try {
+              const payload = JSON.parse(e.data);
+              if (payload && payload.data) {
+                applyRemoteCueData(payload.data);
+              }
+            } catch (err) {
+              console.error('Error procesando evento put:', err);
+            }
+          });
+
+          eventSource.addEventListener('patch', (e) => {
+            try {
+              const payload = JSON.parse(e.data);
+              if (payload && payload.data) {
+                applyRemoteCueData({
+                  liveIndex: state.liveIndex,
+                  showStatus: state.showStatus,
+                  cueStartedAt: state.cueStartedAt,
+                  ...payload.data
+                });
+              }
+            } catch (err) {
+              console.error('Error procesando evento patch:', err);
+            }
+          });
+        } catch (err) {
+          console.error('Error iniciando transmisión en vivo:', err);
+        }
+      }
+
+      async function pushCabinaState(patch) {
+        if (!state.isCabinaAuth) return;
+
+        const nextState = {
+          liveIndex: patch.liveIndex !== undefined ? patch.liveIndex : state.liveIndex,
+          showStatus: patch.showStatus !== undefined ? patch.showStatus : state.showStatus,
+          cueStartedAt: patch.cueStartedAt !== undefined ? patch.cueStartedAt : state.cueStartedAt,
+          updatedAt: Date.now()
+        };
+
+        // Actualización optimista local
+        state.liveIndex = nextState.liveIndex;
+        state.showStatus = nextState.showStatus;
+        state.cueStartedAt = nextState.cueStartedAt;
+
+        if (state.showStatus === 'live' && ALL_DANCES[state.liveIndex]) {
+          state.expandedSet.add(ALL_DANCES[state.liveIndex].globalIndex);
+        }
+
+        updateLiveBanner();
+        renderProgram();
+
+        if (state.autoScroll && state.showStatus === 'live') {
+          scrollToActiveDance();
+        }
+
+        try {
+          await fetch(DB_URL, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(nextState)
+          });
+        } catch (err) {
+          console.error('Error enviando estado desde cabina:', err);
+        }
+      }
+
+      function scrollToActiveDance() {
+        const targetDance = ALL_DANCES[state.liveIndex];
+        if (!targetDance) return;
+        requestAnimationFrame(() => {
+          const cardEl = document.querySelector(`[data-global-index="${targetDance.globalIndex}"]`);
+          if (cardEl) {
+            cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+      }
+
+      // =========================================================================
+      // 1. APERTURA DE TELÓN TEATRAL
+      // =========================================================================
+      function initCurtain() {
+        const overlay = document.getElementById('curtainOverlay');
+        const crest = document.getElementById('curtainCrest');
+        if (!overlay || !crest) return;
+
+        setTimeout(() => {
+          overlay.classList.add('curtain-opened');
+          crest.style.opacity = '0';
+          crest.style.transform = 'scale(1.06)';
+        }, 650);
+
+        setTimeout(() => {
+          overlay.style.display = 'none';
+          crest.style.display = 'none';
+        }, 2400);
+      }
+
+      // =========================================================================
+      // 2. ALTERNADOR DE ATMÓSFERA (GALA NOCTURNA VS PROGRAMA DE MANO)
+      // =========================================================================
+      function setTheme(themeName) {
+        state.theme = themeName;
+        document.body.setAttribute('data-theme', themeName);
+
+        if (themeName === 'nocturnal') {
+          btnThemeNocturnal.style.backgroundColor = 'var(--pill-active-bg)';
+          btnThemeNocturnal.style.color = 'var(--pill-active-text)';
+          btnThemeDaylight.style.backgroundColor = 'transparent';
+          btnThemeDaylight.style.color = 'var(--text-secondary)';
+        } else {
+          btnThemeDaylight.style.backgroundColor = 'var(--pill-active-bg)';
+          btnThemeDaylight.style.color = 'var(--pill-active-text)';
+          btnThemeNocturnal.style.backgroundColor = 'transparent';
+          btnThemeNocturnal.style.color = 'var(--text-secondary)';
+        }
+      }
+
+      btnThemeNocturnal.addEventListener('click', () => setTheme('nocturnal'));
+      btnThemeDaylight.addEventListener('click', () => setTheme('daylight'));
+
+      // =========================================================================
+      // 3. INDICADOR DE ESTADO DE SALA (SOLO LECTURA) Y CRONÓMETRO DEL CUADRO
+      // =========================================================================
+      function updateLiveBanner() {
+        const current = ALL_DANCES[state.liveIndex] || ALL_DANCES[0];
+        if (!current) return;
+
+        liveActBadge.textContent = `${current.sectionBadge} · ${current.sectionTitle}`;
+        liveCounter.textContent = `${String(current.globalIndex).padStart(2, '0')} / ${ALL_DANCES.length}`;
+
+        if (state.showStatus === 'waiting') {
+          liveStatusLabel.textContent = 'En espera de inicio';
+          liveDanceTitle.textContent = `Próxima apertura · ${current.title}`;
+          liveBeacon.style.opacity = '0.45';
+        } else if (state.showStatus === 'interval') {
+          liveStatusLabel.textContent = 'Intervalo en sala';
+          liveDanceTitle.textContent = `A continuación · ${current.number}. ${current.title}`;
+          liveBeacon.style.opacity = '0.6';
+        } else if (state.showStatus === 'finished') {
+          liveStatusLabel.textContent = 'Función finalizada';
+          liveDanceTitle.textContent = 'Gracias por acompañarnos en el 17.º Festival de Danzas';
+          liveBeacon.style.opacity = '0.35';
+        } else {
+          liveStatusLabel.textContent = 'En escena ahora';
+          liveDanceTitle.textContent = `${current.number}. ${current.title}`;
+          liveBeacon.style.opacity = '1';
+        }
+      }
+
+      function startCueClock() {
+        setInterval(() => {
+          if (state.showStatus !== 'live' || !state.cueStartedAt) {
+            liveTimer.textContent = '00:00';
+            return;
+          }
+          const elapsedSec = Math.max(0, Math.floor((Date.now() - state.cueStartedAt) / 1000));
+          const mins = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+          const secs = String(elapsedSec % 60).padStart(2, '0');
+          liveTimer.textContent = `${mins}:${secs}`;
+        }, 1000);
+      }
+
+      btnToggleAutoScroll.addEventListener('click', () => {
+        state.autoScroll = !state.autoScroll;
+        btnToggleAutoScroll.setAttribute('aria-pressed', String(state.autoScroll));
+        btnToggleAutoScroll.textContent = state.autoScroll ? 'Seguir: Activo' : 'Seguir: Pausado';
+        btnToggleAutoScroll.style.opacity = state.autoScroll ? '1' : '0.65';
+        if (state.autoScroll && state.showStatus === 'live') {
+          scrollToActiveDance();
+        }
+      });
+
+      // =========================================================================
+      // 3B. ACCESO SECRETO Y CONTROLES DE CABINA PROTEGIDOS
+      // =========================================================================
+      function openCabinaModal() {
+        if (state.isCabinaAuth) return;
+        cabinaAuthError.classList.add('hidden');
+        cabinaPassInput.value = '';
+        cabinaAuthModal.classList.remove('hidden');
+        setTimeout(() => cabinaPassInput.focus(), 60);
+      }
+
+      function closeCabinaModal() {
+        cabinaAuthModal.classList.add('hidden');
+      }
+
+      function setCabinaAuthenticated(authenticated) {
+        state.isCabinaAuth = authenticated;
+        if (authenticated) {
+          cabinaDock.classList.remove('hidden');
+        } else {
+          cabinaDock.classList.add('hidden');
+        }
+        renderProgram();
+      }
+
+      function initSecretCabinaAccess() {
+        // 1) Activación por parámetro URL ?cabina=true
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('cabina') === 'true') {
+          openCabinaModal();
+        }
+
+        // 2) Activación por 5 toques rápidos consecutivos sobre el logotipo principal
+        let tapCount = 0;
+        let tapResetTimer = null;
+
+        secretLogoTrigger.addEventListener('click', () => {
+          if (state.isCabinaAuth) return;
+          tapCount += 1;
+          clearTimeout(tapResetTimer);
+          tapResetTimer = setTimeout(() => {
+            tapCount = 0;
+          }, 1600);
+
+          if (tapCount >= 5) {
+            tapCount = 0;
+            openCabinaModal();
+          }
+        });
+
+        btnCloseCabinaModal.addEventListener('click', closeCabinaModal);
+
+        cabinaAuthForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const entered = cabinaPassInput.value.trim();
+          if (entered === CABINA_SECRET_KEY) {
+            closeCabinaModal();
+            setCabinaAuthenticated(true);
+          } else {
+            cabinaAuthError.classList.remove('hidden');
+            cabinaPassInput.value = '';
+            cabinaPassInput.focus();
+          }
+        });
+
+        // Controles de la consola de cabina
+        document.getElementById('btnCabinaStart').addEventListener('click', () => {
+          pushCabinaState({
+            liveIndex: 0,
+            showStatus: 'live',
+            cueStartedAt: Date.now()
+          });
+        });
+
+        document.getElementById('btnCabinaPrev').addEventListener('click', () => {
+          const prev = state.liveIndex > 0 ? state.liveIndex - 1 : 0;
+          pushCabinaState({
+            liveIndex: prev,
+            showStatus: 'live',
+            cueStartedAt: Date.now()
+          });
+        });
+
+        document.getElementById('btnCabinaNext').addEventListener('click', () => {
+          const next = state.liveIndex < ALL_DANCES.length - 1 ? state.liveIndex + 1 : ALL_DANCES.length - 1;
+          pushCabinaState({
+            liveIndex: next,
+            showStatus: 'live',
+            cueStartedAt: Date.now()
+          });
+        });
+
+        document.getElementById('btnCabinaInterval').addEventListener('click', () => {
+          pushCabinaState({
+            showStatus: 'interval',
+            cueStartedAt: null
+          });
+        });
+
+        document.getElementById('btnCabinaFinish').addEventListener('click', () => {
+          pushCabinaState({
+            showStatus: 'finished',
+            cueStartedAt: null
+          });
+        });
+
+        document.getElementById('btnCabinaReset').addEventListener('click', () => {
+          pushCabinaState({
+            liveIndex: 0,
+            showStatus: 'waiting',
+            cueStartedAt: null
+          });
+        });
+
+        const logoutHandler = () => setCabinaAuthenticated(false);
+        document.getElementById('btnLogoutCabina').addEventListener('click', logoutHandler);
+        document.getElementById('btnLogoutCabinaDesktop').addEventListener('click', logoutHandler);
+      }
+
+      // =========================================================================
+      // 4. NAVEGACIÓN POR ACTOS Y BÚSQUEDA
+      // =========================================================================
+      function updateTabsUI() {
+        const tabs = document.querySelectorAll('.act-tab');
+        tabs.forEach((tab) => {
+          const isMatch = tab.dataset.filter === state.activeFilter;
+          if (isMatch) {
+            tab.style.backgroundColor = 'var(--pill-active-bg)';
+            tab.style.color = 'var(--pill-active-text)';
+          } else {
+            tab.style.backgroundColor = 'transparent';
+            tab.style.color = 'var(--text-secondary)';
+          }
+        });
+      }
+
+      document.getElementById('actTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.act-tab');
+        if (!btn) return;
+        state.activeFilter = btn.dataset.filter;
+        updateTabsUI();
+        renderProgram();
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value.trim().toLowerCase();
+        renderProgram();
+      });
+
+      btnResetSearch.addEventListener('click', () => {
+        state.searchQuery = '';
+        state.activeFilter = 'all';
+        searchInput.value = '';
+        updateTabsUI();
+        renderProgram();
+      });
+
+      // =========================================================================
+      // 5. RENDERIZADO EDITORIAL DEL PROGRAMA
+      // =========================================================================
+      function renderProgram() {
+        const query = state.searchQuery;
+        const filter = state.activeFilter;
+        let totalRenderedCards = 0;
+
+        const htmlChunks = PROGRAM_SECTIONS
+          .filter((sec) => filter === 'all' || sec.id === filter)
+          .map((section) => {
+            const matchingDances = section.dances.filter((dance) => {
+              if (!query) return true;
+              return (
+                dance.title.toLowerCase().includes(query) ||
+                section.title.toLowerCase().includes(query) ||
+                section.badge.toLowerCase().includes(query) ||
+                dance.note.toLowerCase().includes(query)
+              );
+            });
+
+            if (matchingDances.length === 0) return '';
+            totalRenderedCards += matchingDances.length;
+
+            const isBurgundy = section.accentType === 'burgundy';
+            const badgeBg = isBurgundy ? 'var(--accent-burgundy)' : 'var(--accent-amethyst-deep)';
+            const isSingleOpening = section.id === 'apertura';
+
+            const cardsHtml = matchingDances
+              .map((dance) => {
+                const isLive =
+                  state.showStatus === 'live' &&
+                  ALL_DANCES[state.liveIndex]?.globalIndex === dance.globalIndex;
+                const isExpanded = state.expandedSet.has(dance.globalIndex);
+
+                return `
+                  <article
+                    data-global-index="${dance.globalIndex}"
+                    class="dance-card rounded-2xl p-5 sm:p-6 cursor-pointer ${isLive ? 'is-live' : ''} ${isExpanded ? 'is-expanded' : ''}"
+                    role="button"
+                    tabindex="0"
+                    aria-expanded="${isExpanded}"
+                  >
+                    <div class="flex items-start justify-between gap-4">
+                      <div class="flex items-baseline gap-3.5 sm:gap-4 min-w-0">
+                        <span class="font-crest text-sm sm:text-base font-semibold shrink-0" style="color: var(--accent-gold);">
+                          ${dance.number}.
+                        </span>
+                        <div class="min-w-0">
+                          <div class="flex flex-wrap items-center gap-2.5">
+                            <h3 class="font-editorial text-xl sm:text-2xl font-semibold leading-snug">
+                              ${dance.title}
+                            </h3>
+                            ${
+                              isLive
+                                ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] tracking-[0.18em] uppercase font-semibold border"
+                                         style="border-color: var(--accent-gold); color: var(--accent-gold);">
+                                     <span class="live-beacon"></span> En escena ahora
+                                   </span>`
+                                : ''
+                            }
+                          </div>
+                          <p class="font-sans-clean text-[11px] tracking-[0.14em] uppercase mt-1" style="color: var(--text-muted);">
+                            ${dance.style}
+                          </p>
+                        </div>
+                      </div>
+
+                      <!-- Indicador geométrico de despliegue -->
+                      <div class="shrink-0 w-7 h-7 rounded-full border flex items-center justify-center transition-transform duration-300 ${isExpanded ? 'rotate-45' : ''}"
+                           style="border-color: var(--border-hairline); color: var(--accent-gold);">
+                        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+                          <path d="M6 1V11M1 6H11" stroke-linecap="round" />
+                        </svg>
+                      </div>
+                    </div>
+
+                    <!-- Ficha poética desplegable (100% solo lectura para el público) -->
+                    <div class="card-details-wrapper">
+                      <div class="card-details-inner">
+                        <div class="pt-4 mt-4 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                             style="border-color: var(--border-subtle);">
+                          <p class="font-editorial italic text-base sm:text-lg leading-relaxed" style="color: var(--text-secondary);">
+                            ${dance.note}
+                          </p>
+                          ${
+                            state.isCabinaAuth
+                              ? `<button
+                                   type="button"
+                                   data-cabina-jump="${dance.globalIndex - 1}"
+                                   class="shrink-0 self-start sm:self-center px-3.5 py-1.5 rounded-full border text-[10px] tracking-[0.18em] uppercase font-semibold transition-colors cursor-pointer"
+                                   style="border-color: var(--accent-gold); background: rgba(212, 175, 106, 0.14); color: var(--accent-gold);"
+                                 >
+                                   ${isLive ? 'En escena' : 'Enviar a escena'}
+                                 </button>`
+                              : ''
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                `;
+              })
+              .join('');
+
+            return `
+              <section id="sec-${section.id}" class="reveal-stage is-visible">
+                <!-- Encabezado de Acto -->
+                <div class="rounded-3xl border p-6 sm:p-8 mb-6 relative overflow-hidden"
+                     style="background: var(--bg-elevated); border-color: var(--border-hairline); box-shadow: var(--shadow-editorial);">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                    <div class="flex flex-wrap items-center gap-3.5">
+                      <span class="px-4 py-1.5 rounded-full font-crest text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-[#FAF6F0] border"
+                            style="background-color: ${badgeBg}; border-color: var(--accent-gold);">
+                        ${section.badge}
+                      </span>
+                      <span class="font-sans-clean text-[11px] tracking-[0.22em] uppercase" style="color: var(--text-muted);">
+                        ${section.subtitle}
+                      </span>
+                    </div>
+                    <span class="font-sans-clean text-[11px] tracking-[0.2em] uppercase" style="color: var(--accent-gold);">
+                      ${matchingDances.length} ${matchingDances.length === 1 ? 'Cuadro' : 'Cuadros'}
+                    </span>
+                  </div>
+
+                  <h2 class="font-editorial italic font-semibold text-3xl sm:text-5xl tracking-tight mb-3">
+                    ${section.title}
+                  </h2>
+
+                  <p class="text-xs sm:text-sm leading-relaxed max-w-2xl" style="color: var(--text-secondary);">
+                    ${section.description}
+                  </p>
+                </div>
+
+                <!-- Grilla de coreografías -->
+                <div class="grid grid-cols-1 ${isSingleOpening ? 'max-w-3xl mx-auto' : 'md:grid-cols-2'} gap-4">
+                  ${cardsHtml}
+                </div>
+              </section>
+            `;
+          })
+          .join('');
+
+        programContainer.innerHTML = htmlChunks;
+
+        if (totalRenderedCards === 0) {
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+        }
+
+        attachCardInteractions();
+      }
+
+      // =========================================================================
+      // 6. INTERACCIONES DE TARJETA (EXPANDIR Y SPOTLIGHT; SALTO SOLO EN CABINA)
+      // =========================================================================
+      function attachCardInteractions() {
+        const cards = document.querySelectorAll('.dance-card');
+        cards.forEach((card) => {
+          // Efecto luz cenital siguiendo el cursor
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+          });
+
+          // Clic en tarjeta: para el público SOLO despliega/contrae la ficha
+          card.addEventListener('click', (e) => {
+            const cabinaBtn = e.target.closest('[data-cabina-jump]');
+            if (cabinaBtn) {
+              e.stopPropagation();
+              if (!state.isCabinaAuth) return;
+              const idx = Number(cabinaBtn.dataset.cabinaJump);
+              pushCabinaState({
+                liveIndex: idx,
+                showStatus: 'live',
+                cueStartedAt: Date.now()
+              });
+              return;
+            }
+
+            const gIndex = Number(card.dataset.globalIndex);
+            if (state.expandedSet.has(gIndex)) {
+              state.expandedSet.delete(gIndex);
+            } else {
+              state.expandedSet.add(gIndex);
+            }
+            renderProgram();
+          });
+
+          // Accesibilidad por teclado
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              card.click();
+            }
+          });
+        });
+      }
+
+      // =========================================================================
+      // 7. PARTÍCULAS SUTILES DE POLVO ESCÉNICO EN CANVAS
+      // =========================================================================
+      function initStageParticles() {
+        const canvas = document.getElementById('stageParticles');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let width = (canvas.width = window.innerWidth);
+        let height = (canvas.height = window.innerHeight);
+
+        const particleCount = Math.min(36, Math.floor(width / 35));
+        const particles = Array.from({ length: particleCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.4 + 0.4,
+          vx: (Math.random() - 0.5) * 0.18,
+          vy: -Math.random() * 0.22 - 0.05,
+          alpha: Math.random() * 0.5 + 0.15
+        }));
+
+        window.addEventListener('resize', () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        });
+
+        function animateParticles() {
+          ctx.clearRect(0, 0, width, height);
+          const color = state.theme === 'nocturnal' ? '212, 175, 106' : '169, 127, 54';
+
+          for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.y < -10) {
+              p.y = height + 10;
+              p.x = Math.random() * width;
+            }
+            if (p.x < -10) p.x = width + 10;
+            if (p.x > width + 10) p.x = -10;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${color}, ${p.alpha})`;
+            ctx.fill();
+          }
+          requestAnimationFrame(animateParticles);
+        }
+
+        animateParticles();
+      }
+
+      // Inicialización general
+      window.addEventListener('load', () => {
+        initCurtain();
+        updateTabsUI();
+        updateLiveBanner();
+        renderProgram();
+        startCueClock();
+        initSecretCabinaAccess();
+        initFirebaseSync();
+        initStageParticles();
+      });
+    })();
+  </script>
+</body>
+</html>
